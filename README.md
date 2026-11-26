@@ -1,60 +1,59 @@
 # Pulso
 
-Pulso es un reproductor de música que funciona en el navegador, con estética de equipo hi-fi. Elegís canciones de tu dispositivo, quedan guardadas en el navegador y las encontrás ahí la próxima vez que entres. Nada se sube a internet.
+Pulso es un reproductor de música para el navegador. Podés escuchar miles de canciones de artistas independientes y también tus propios archivos, todo en una sola app.
+
+La música del catálogo viene de [Audius](https://audius.co), una plataforma abierta donde los artistas publican su música para escucharla gratis. Pulso usa su API pública y no necesita cuenta ni clave.
 
 ## Cómo usarlo
 
-1. Abrí `index.html` en el navegador (o la versión publicada en GitHub Pages, si la activás).
-2. Tocá ▶ para escuchar una de las tres demos incluidas.
-3. Sumá tu música con **Agregar → Elegir canciones** o **Elegir una carpeta**, o arrastrando archivos o carpetas a la ventana.
-
-Formatos: MP3, WAV, OGG, FLAC, M4A/AAC y Opus (según lo que soporte tu navegador).
+Abrí `index.html` en el navegador, o publicalo con GitHub Pages (ver más abajo). Necesita conexión a internet para el catálogo; tus archivos propios funcionan igual.
 
 ## Qué tiene
 
-**Biblioteca**
-- Las canciones que agregás se guardan en el navegador (IndexedDB) y siguen ahí cuando volvés.
-- Retoma la última canción en el punto donde la dejaste.
-- Lee título, artista, álbum y portada de las etiquetas ID3. Si no hay etiquetas, usa el nombre del archivo (`Artista - Título.mp3`).
-- Búsqueda por canción, artista o álbum, y lista de **Favoritas** (♥).
-- Arrastrá el ⋮⋮ para reordenar la cola (con mouse o con el dedo), u ordenala por título, artista o fecha.
-- Menú de cada canción: reproducir ahora, reproducir a continuación, favorita, mover, quitar.
-- Al quitar una canción podés **deshacer**. Detecta duplicados.
+**Descubrir**
+- Inicio con el N.º 1 de la semana, tendencias, artistas emergentes y lo que escuchaste hace poco.
+- 16 géneros con lo más escuchado del mes.
+- Búsqueda de canciones y artistas mientras escribís.
+- Página de cada artista con sus canciones más populares.
 
-**Reproducción**
-- Aleatorio, repetir (toda la cola o una canción), tarjeta de "A continuación".
-- Transición suave entre canciones (0–10 s).
-- Temporizador para dormir: 15 min, 30 min, 1 hora o al terminar la canción.
-- Ecualizador de 5 bandas con presets (Más graves, Voces claras, Brillo, Noche, Auriculares).
-- Vúmetros L/R, visualizador con tres modos y pantalla completa.
-- Controles del sistema (teclas multimedia, pantalla de bloqueo) mediante Media Session.
+**Escuchar**
+- Barra de reproducción siempre visible, con aleatorio, repetir y barra de progreso con vista previa del tiempo.
+- Reproductor a pantalla completa con la portada grande y un visualizador.
+- Cola de reproducción: reordená arrastrando, quitá canciones, "Reproducir a continuación" y "Agregar a la cola".
+- El color de la app se adapta a la portada de lo que está sonando.
+- Al volver, encontrás tu cola y la última canción donde la dejaste.
 
-**Fácil de usar**
-- Guía de bienvenida la primera vez.
-- En el celular: pestañas **Sonando / Cola**, deslizá la portada para cambiar de canción y tocala para pausar.
-- Tema automático, claro u oscuro.
-- Atajos de teclado (tocá `?` en la app para verlos todos).
+**Tu música**
+- Subí canciones o carpetas enteras (MP3, WAV, FLAC, OGG, M4A), con el botón o arrastrándolas.
+- Lee título, artista, álbum y portada de las etiquetas del archivo.
+- Quedan guardadas en el navegador (IndexedDB). No se suben a ningún lado.
+
+**Favoritas**: tocá el corazón en cualquier canción, del catálogo o propia.
+
+**En el celular**: barra de pestañas abajo, mini reproductor que se abre a pantalla completa, y deslizar la portada para cambiar de canción.
+
+## Atajos de teclado
 
 | Tecla | Acción |
 |---|---|
 | Espacio | Reproducir / pausar |
-| ← → | Retroceder / adelantar 5 s |
+| ← → | Retroceder / adelantar 10 s |
 | Shift + ← → | Canción anterior / siguiente |
 | ↑ ↓ | Volumen |
-| M | Silenciar |
-| L | Favorita |
-| S / R | Aleatorio / repetir |
-| E / V / F | Ecualizador / visualizador / pantalla completa |
 | / | Buscar |
-
-## Demos
-
-Las tres demos (*Neón en la Rambla*, *Siesta en Cabo Polonio* y *Candombe Digital*) son música original que Pulso compone en el momento con la Web Audio API. No usan archivos de audio.
+| L | Favorita |
+| Q | Mostrar la cola |
+| F | Pantalla completa |
+| S / R | Aleatorio / repetir |
+| M | Silenciar |
+| Esc | Cerrar |
 
 ## Publicarlo con GitHub Pages
 
-En el repo: **Settings → Pages → Build and deployment → Deploy from a branch**, elegí `main` y la carpeta `/ (root)`. Queda en `https://<usuario>.github.io/Pulso/`.
+En el repo: **Settings → Pages → Build and deployment → Deploy from a branch**. Elegí `main` y la carpeta `/ (root)`, y guardá. En un minuto queda en `https://manu-alz.github.io/Pulso/`.
 
 ## Técnica
 
-Un solo archivo `index.html`, sin dependencias ni paso de compilación. Usa Web Audio API (decodificación, ecualizador, análisis), IndexedDB para la biblioteca y `localStorage` para las preferencias.
+Un solo `index.html`, sin dependencias ni compilación. Usa la API pública de Audius para el catálogo y el streaming, `<audio>` con Web Audio para el visualizador, IndexedDB para tus archivos y `localStorage` para favoritas, cola y preferencias.
+
+Las canciones del catálogo pertenecen a sus artistas y se reproducen desde Audius.
