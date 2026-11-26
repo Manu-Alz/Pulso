@@ -1,0 +1,13 @@
+{
+  "name": "Pulso",
+  "short_name": "Pulso",
+  "description": "Reproductor de música para el navegador. Tu biblioteca queda guardada en tu dispositivo.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0A1214",
+  "theme_color": "#0A1214",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
