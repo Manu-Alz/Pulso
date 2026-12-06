@@ -4,6 +4,12 @@ Pulso es un reproductor de música para el navegador. Podés escuchar miles de c
 
 La música del catálogo viene de [Audius](https://audius.co), una plataforma abierta donde los artistas publican su música para escucharla gratis. Pulso usa su API pública y no necesita cuenta ni clave.
 
+## Video
+
+[![Video de Pulso: el color de la canción](media/pulso-promo.jpg)](media/pulso-promo.mp4)
+
+32 segundos: Pulso se pinta del color de lo que suena. [Ver el video (MP4)](media/pulso-promo.mp4).
+
 ## Cómo usarlo
 
 Abrí `index.html` en el navegador, o publicalo con GitHub Pages (ver más abajo). Necesita conexión a internet para el catálogo; tus archivos propios funcionan igual.
